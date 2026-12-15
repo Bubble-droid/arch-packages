@@ -1,0 +1,12 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "seamao"
+            }
+        ],
+        "Id": "nordic-wallpaper",
+        "License": "CC-BY-SA-4.0",
+        "Name": "nordic-wallpaper"
+    }
+}

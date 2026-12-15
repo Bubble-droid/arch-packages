@@ -90,7 +90,7 @@ var layout = {
                     "wallpaperplugin": "org.kde.image"
                 },
                 "/Wallpaper/org.kde.image/General": {
-                    "Image": "file:///usr/share/wallpapers/nordic-wallpaper.jpg",
+                    "Image": "file:///usr/share/wallpapers/nordic-wallpaper/contents/images/1920x1080.jpg",
                     "SlidePaths": "/usr/share/wallpapers/"
                 }
             },
