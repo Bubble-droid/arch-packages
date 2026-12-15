@@ -1,0 +1,62 @@
+name: Build and Release Packages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "*/**"
+      - "!.github/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: latest
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build all packages
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            archlinux:base-devel \
+            bash -euo pipefail -c '
+              pacman -Syu --noconfirm --needed git make zstd
+              uid="$(stat -c %u /workspace)"
+              useradd -m -o -u "$uid" -s /bin/bash builder
+              su - builder -c "cd /workspace && make MAKEPKG_FLAGS=-cCfd"
+            '
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p dist
+          cp -v */*.pkg.tar.zst dist/
+
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release delete "$RELEASE_TAG" --yes
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f "$RELEASE_TAG" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$RELEASE_TAG"
+
+          gh release create "$RELEASE_TAG" dist/*.pkg.tar.zst \
+            --title "Latest packages" \
+            --notes "Automated build for commit $GITHUB_SHA."
