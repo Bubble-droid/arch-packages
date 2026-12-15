@@ -1,0 +1,6 @@
+*.code-workspace
+
+**/src/
+**/pkg/
+
+**/*.pkg.tar.zst
