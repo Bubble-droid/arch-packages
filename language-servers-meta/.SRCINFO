@@ -1,0 +1,23 @@
+pkgbase = language-servers-meta
+	pkgdesc = Meta package for common language servers
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Bubble-droid/arch-packages
+	arch = any
+	license = MIT
+	depends = bash-language-server
+	depends = dockerfile-language-server
+	depends = gopls
+	depends = lemminx
+	depends = marksman
+	depends = python-lsp-server
+	depends = typescript-language-server
+	depends = vscode-css-languageserver
+	depends = vscode-html-languageserver
+	depends = vscode-json-languageserver
+	depends = vue-language-server
+	depends = yaml-language-server
+	options = !debug
+	options = !lto
+
+pkgname = language-servers-meta

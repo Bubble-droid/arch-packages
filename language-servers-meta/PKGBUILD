@@ -1,0 +1,28 @@
+# Maintainer: Bubble-droid <169905840+Bubble-droid@users.noreply.github.com>
+pkgname=language-servers-meta
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Meta package for common language servers"
+arch=('any')
+url="https://github.com/Bubble-droid/arch-packages"
+license=('MIT')
+options=('!debug' '!lto')
+
+depends=(
+  'bash-language-server'
+  'dockerfile-language-server'
+  'gopls'
+  'lemminx' # archlinuxcn
+  'marksman'
+  'python-lsp-server'
+  'typescript-language-server'
+  'vscode-css-languageserver'
+  'vscode-html-languageserver'
+  'vscode-json-languageserver'
+  'vue-language-server'
+  'yaml-language-server'
+)
+
+package() {
+  :
+}
