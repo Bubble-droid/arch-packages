@@ -13,7 +13,6 @@ pkgbase = seamao-kde-themes
 	depends = plasma6-applets-netspeed
 	depends = ttf-dejavu
 	depends = ttf-roboto
-	depends = union
 	provides = nordzy-cursors
 	conflicts = nordzy-cursors
 	options = !debug

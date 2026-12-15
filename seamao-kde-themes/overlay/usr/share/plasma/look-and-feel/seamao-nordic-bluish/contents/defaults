@@ -8,7 +8,7 @@ ColorScheme=NordicBluish
 Theme=Papirus
 
 [kdeglobals][KDE]
-widgetStyle=Union
+widgetStyle=Breeze
 
 [kwinrc][DesktopSwitcher]
 LayoutName=org.kde.breeze.desktop

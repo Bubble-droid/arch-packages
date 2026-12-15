@@ -18,7 +18,6 @@ depends=(
   'plasma6-applets-netspeed' # archlinuxcn
   'ttf-dejavu'
   'ttf-roboto'
-  'union'
 )
 
 # overlay maps to the package root (/).
