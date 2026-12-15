@@ -1,0 +1,17 @@
+pkgbase = firefox-meta
+	pkgdesc = Meta package for Firefox with language packs and extensions
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Bubble-droid/arch-packages
+	arch = any
+	license = MIT
+	depends = firefox
+	depends = firefox-extension-location-guard
+	depends = firefox-i18n-en-us
+	depends = firefox-i18n-zh-cn
+	depends = firefox-i18n-zh-tw
+	depends = firefox-ublock-origin
+	options = !debug
+	options = !lto
+
+pkgname = firefox-meta
