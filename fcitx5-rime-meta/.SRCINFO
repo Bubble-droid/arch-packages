@@ -1,0 +1,18 @@
+pkgbase = fcitx5-rime-meta
+	pkgdesc = Meta package for Fcitx5 with Rime and rime-ice
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Bubble-droid/arch-packages
+	arch = any
+	license = MIT
+	depends = fcitx5
+	depends = fcitx5-configtool
+	depends = fcitx5-gtk
+	depends = fcitx5-material-color
+	depends = fcitx5-qt
+	depends = fcitx5-rime
+	depends = rime-ice-git
+	options = !debug
+	options = !lto
+
+pkgname = fcitx5-rime-meta
