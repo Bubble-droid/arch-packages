@@ -1,0 +1,18 @@
+pkgbase = zsh-config-meta
+	pkgdesc = Meta package for Zsh with plugins and configuration
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Bubble-droid/arch-packages
+	arch = any
+	license = MIT
+	depends = grml-zsh-config
+	depends = zsh
+	depends = zsh-autosuggestions
+	depends = zsh-completions
+	depends = zsh-history-substring-search
+	depends = zsh-syntax-highlighting
+	depends = zsh-theme-powerlevel10k-git
+	options = !debug
+	options = !lto
+
+pkgname = zsh-config-meta
