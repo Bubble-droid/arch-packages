@@ -3,87 +3,9 @@ var plasma = getApiVersion(1);
 var layout = {
     "desktops": [
         {
-            "applets": [
-                {
-                    "config": {
-                        "/ConfigDialog": {
-                            "DialogHeight": "630",
-                            "DialogWidth": "810"
-                        },
-                        "/General": {
-                            "color": "green",
-                            "cursorPosition": "0",
-                            "fontSize": "12",
-                            "noteId": "c8d57640-884f-4713-9591-3d945c62c4"
-                        }
-                    },
-                    "geometry.height": 0,
-                    "geometry.width": 0,
-                    "geometry.x": 0,
-                    "geometry.y": 0,
-                    "plugin": "org.kde.plasma.notes",
-                    "title": "记事贴"
-                },
-                {
-                    "config": {
-                        "/ConfigDialog": {
-                            "DialogHeight": "630",
-                            "DialogWidth": "810"
-                        },
-                        "/General": {
-                            "color": "blue",
-                            "cursorPosition": "0",
-                            "fontSize": "12",
-                            "noteId": "eb8ab35d-a744-43ce-9ce4-e7cc283ee9"
-                        }
-                    },
-                    "geometry.height": 0,
-                    "geometry.width": 0,
-                    "geometry.x": 0,
-                    "geometry.y": 0,
-                    "plugin": "org.kde.plasma.notes",
-                    "title": "记事贴"
-                },
-                {
-                    "config": {
-                        "/General": {
-                            "cursorPosition": "0",
-                            "fontSize": "12",
-                            "noteId": "d4d3bb2c-d3d8-4f51-802e-b591787f9f"
-                        }
-                    },
-                    "geometry.height": 0,
-                    "geometry.width": 0,
-                    "geometry.x": 0,
-                    "geometry.y": 0,
-                    "plugin": "org.kde.plasma.notes",
-                    "title": "记事贴"
-                },
-                {
-                    "config": {
-                        "/ConfigDialog": {
-                            "DialogHeight": "630",
-                            "DialogWidth": "810"
-                        },
-                        "/General": {
-                            "color": "orange",
-                            "cursorPosition": "0",
-                            "fontSize": "12",
-                            "noteId": "f7e82422-c480-4b80-a578-6890552afb"
-                        }
-                    },
-                    "geometry.height": 0,
-                    "geometry.width": 0,
-                    "geometry.x": 0,
-                    "geometry.y": 0,
-                    "plugin": "org.kde.plasma.notes",
-                    "title": "记事贴"
-                }
-            ],
+            "applets": [],
             "config": {
                 "/": {
-                    "ItemGeometries-1920x1080": "Applet-276:0,0,448,944,0;Applet-277:448,0,448,944,0;Applet-280:1024,0,448,944,0;Applet-279:1472,0,448,944,0;",
-                    "ItemGeometriesHorizontal": "Applet-276:0,0,448,944,0;Applet-277:448,0,448,944,0;Applet-280:1024,0,448,944,0;Applet-279:1472,0,448,944,0;",
                     "formfactor": "0",
                     "immutability": "1",
                     "lastScreen": "0",
@@ -104,7 +26,7 @@ var layout = {
                 {
                     "config": {
                         "/General": {
-                            "launchers": "applications:systemsettings.desktop,preferred://filemanager,applications:org.kde.komodo.desktop,applications:org.kde.konsole.desktop,preferred://browser,applications:code-oss.desktop,applications:gui-for-singbox.desktop"
+                            "launchers": "applications:systemsettings.desktop,applications:org.kde.konsole.desktop,applications:org.kde.dolphin.desktop,applications:org.kde.komodo.desktop,applications:firefox.desktop,applications:gui-for-singbox.desktop,applications:io.github.tdesktop_x64.TDesktop.desktop,applications:code-oss.desktop"
                         }
                     },
                     "plugin": "org.kde.plasma.icontasks"
