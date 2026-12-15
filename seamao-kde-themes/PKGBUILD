@@ -1,0 +1,31 @@
+# Maintainer: Bubble-droid <169905840+Bubble-droid@users.noreply.github.com>
+pkgname=seamao-kde-themes
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="seamao's personal KDE theme collection"
+arch=('any')
+url="https://github.com/Bubble-droid/arch-packages"
+license=('GPL-3.0-or-later' 'CC-BY-SA-4.0')
+options=('!debug' '!lto')
+provides=('nordzy-cursors')
+conflicts=('nordzy-cursors')
+
+depends=(
+  'noto-fonts'
+  'noto-fonts-cjk'
+  'noto-fonts-emoji'
+  'papirus-icon-theme'
+  'plasma6-applets-netspeed' # archlinuxcn
+  'ttf-dejavu'
+  'ttf-roboto'
+  'union'
+)
+
+# overlay maps to the package root (/).
+package() {
+  install -d "$pkgdir"
+  cp -a --no-preserve=ownership "$startdir/overlay/." "$pkgdir/"
+
+  find "$pkgdir/usr" -type d -exec chmod 755 {} +
+  find "$pkgdir/usr" -type f -exec chmod 644 {} +
+}

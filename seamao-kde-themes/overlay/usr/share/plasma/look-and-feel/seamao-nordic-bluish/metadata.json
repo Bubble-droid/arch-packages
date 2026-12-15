@@ -1,0 +1,19 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "seamao"
+            }
+        ],
+        "Description": "seamao 的 Nordic-bluish 全局主题，包含桌面与面板布局",
+        "Id": "seamao-nordic-bluish",
+        "License": "GPL-3.0-or-later",
+        "Name": "seamao-nordic-bluish",
+        "Website": ""
+    },
+    "Keywords": "Desktop;Workspace;Appearance;Look and Feel;",
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-MainScript": "default"
+}

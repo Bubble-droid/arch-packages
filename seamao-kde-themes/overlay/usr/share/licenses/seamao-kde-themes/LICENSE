@@ -1,0 +1,65 @@
+seamao-kde-themes — personal KDE theme collection
+Copyright (C) 2026 seamao
+
+This package is a curated collection of theme assets. Files originating
+from third-party projects keep their original licenses; the packaging
+files, the seamao-nordic-bluish look-and-feel layout and the local
+modifications are released under GPL-3.0-or-later.
+
+Component                       Origin / License
+--------------------------------------------------------------------------------
+Nordic-bluish-solid             Plasma desktop theme
+(desktoptheme)                  EliverLara, https://github.com/EliverLara/Nordic-kde
+                                CC BY-SA 4.0 (see CC-BY-SA-4.0.md)
+                                Only runtime files used by the theme are included.
+
+Nordic                          KWin aurorae window decoration
+(aurorae)                       EliverLara, https://github.com/EliverLara/Nordic
+                                GPL-3.0-or-later
+                                Only runtime files are included.
+
+NordicBluish.colors             KDE color scheme
+                                EliverLara, https://github.com/EliverLara/Nordic
+                                GPL-3.0-or-later
+
+nordic-wallpaper.jpg            Wallpaper, from the Nordic repository
+                                EliverLara, https://github.com/EliverLara/Nordic
+                                GPL-3.0-or-later
+
+seamao-nordic-bluish            Plasma Look-and-Feel package with saved layout
+(look-and-feel)                 seamao, based on Nordic-bluish
+                                GPL-3.0-or-later
+                                Local changes for packaging: filled in plugin
+                                metadata, replaced the hard-coded wallpaper path
+                                /home/seamao/.local/share/wallpapers/ with the
+                                system path /usr/share/wallpapers/, and set the
+                                splash screen theme to archsimpleblue.
+
+archsimpleblue                  Plasma splash screen
+(look-and-feel)                 dancp, mrmaire, kraken-afk
+                                https://github.com/kraken-afk/archsimpleblue-kde6
+                                GPL-3.0
+                                Only files used by the splash screen are included.
+
+Nordzy-cursors                  X11 cursor theme
+(icons)                         guillaumeboehm
+                                https://github.com/guillaumeboehm/Nordzy-cursors
+                                GPL-3.0
+                                Shipped unmodified.
+
+Materia Dark                    Yakuake skin
+(yakuake skin)                  Alexey Varfolomeev / materia-kde
+                                GPL-3.0
+                                Only skin files referenced by the skin definitions
+                                are included.
+
+Dark One Nuanced                Konsole/Yakuake color scheme
+(konsole colorscheme)           ariasuni
+                                https://store.kde.org/p/1225908/
+                                GPL-3.0
+                                Shipped unmodified.
+
+The full text of the GNU General Public License version 3 is included as
+GPL-3.0.txt. The Creative Commons Attribution-ShareAlike 4.0 terms that
+accompany the Nordic-bluish-solid desktop theme are included as
+CC-BY-SA-4.0.md.

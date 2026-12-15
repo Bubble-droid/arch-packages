@@ -1,0 +1,22 @@
+pkgbase = seamao-kde-themes
+	pkgdesc = seamao's personal KDE theme collection
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/Bubble-droid/arch-packages
+	arch = any
+	license = GPL-3.0-or-later
+	license = CC-BY-SA-4.0
+	depends = noto-fonts
+	depends = noto-fonts-cjk
+	depends = noto-fonts-emoji
+	depends = papirus-icon-theme
+	depends = plasma6-applets-netspeed
+	depends = ttf-dejavu
+	depends = ttf-roboto
+	depends = union
+	provides = nordzy-cursors
+	conflicts = nordzy-cursors
+	options = !debug
+	options = !lto
+
+pkgname = seamao-kde-themes
