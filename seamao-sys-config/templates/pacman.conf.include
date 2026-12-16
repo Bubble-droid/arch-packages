@@ -1,0 +1,2 @@
+# Append to /etc/pacman.conf after [multilib]:
+Include = /etc/pacman.conf.d/*.conf

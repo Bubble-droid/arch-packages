@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+TEMPLATES=/usr/share/seamao-sys-config/templates
+PACMAN_CONF=${PACMAN_CONF:-/etc/pacman.conf}
+PACMAN_CONF_D=${PACMAN_CONF_D:-/etc/pacman.conf.d}
+INCLUDE_LINE="Include = $PACMAN_CONF_D/*.conf"
+
+usage() {
+  cat <<'EOF'
+Usage: seamao-sys-config-apply [--list] [--force] <name|pacman-conf>
+
+Copy a packaged template to its system path, keeping a timestamped backup.
+
+Actions:
+  pacman-conf   back up /etc/pacman.conf, comment out moved settings
+                (VerbosePkgLists, [multilib], [archlinuxcn]), and append
+                the drop-in Include line
+
+Options:
+  --list    list available templates
+  --force   do not ask for confirmation
+EOF
+}
+
+list_templates() {
+  cat <<'EOF'
+fstab                    /etc/fstab
+mirrorlist               /etc/pacman.d/mirrorlist
+locale.gen               /etc/locale.gen
+hosts                    /etc/hosts
+loader.conf              /boot/loader/loader.conf
+arch-zen.conf            /boot/loader/entries/arch-zen.conf
+EOF
+}
+
+target_for() {
+  case "$1" in
+    fstab) echo /etc/fstab ;;
+    mirrorlist) echo /etc/pacman.d/mirrorlist ;;
+    locale.gen) echo /etc/locale.gen ;;
+    hosts) echo /etc/hosts ;;
+    loader.conf) echo /boot/loader/loader.conf ;;
+    arch-zen.conf) echo /boot/loader/entries/arch-zen.conf ;;
+    *) return 1 ;;
+  esac
+}
+
+backup_file() {
+  local backup
+  backup="$1.bak.$(date +%Y%m%d%H%M%S)"
+  cp -a -- "$1" "$backup"
+  echo "Backup: $backup"
+}
+
+confirm() {
+  [[ $force -eq 1 ]] && return 0
+  local answer
+  read -r -p "$1 [y/N] " answer
+  [[ "$answer" =~ ^[Yy]([Ee][Ss])?$ ]]
+}
+
+apply_pacman_conf() {
+  if [[ ! -f "$PACMAN_CONF" ]]; then
+    echo "Missing config: $PACMAN_CONF" >&2
+    exit 1
+  fi
+  local dropin
+  for dropin in 00-options.conf 10-multilib.conf 90-archlinuxcn.conf; do
+    if [[ ! -f "$PACMAN_CONF_D/$dropin" ]]; then
+      echo "WARNING: $PACMAN_CONF_D/$dropin is missing." >&2
+    fi
+  done
+
+  confirm "Update $PACMAN_CONF to include $PACMAN_CONF_D/*.conf?" || exit 0
+
+  local tmp
+  tmp=$(mktemp)
+  trap 'rm -f -- '"$tmp" EXIT
+
+  # Comment out settings that are now provided by /etc/pacman.conf.d drop-ins.
+  awk -v dropind="$PACMAN_CONF_D" '
+    /^[[:space:]]*\[/ {
+      if ($0 ~ /^\[multilib\][[:space:]]*$/) {
+        print "# Moved to " dropind "/10-multilib.conf"
+        print "#" $0
+        insec = 1
+        next
+      }
+      if ($0 ~ /^\[archlinuxcn\][[:space:]]*$/) {
+        print "# Moved to " dropind "/90-archlinuxcn.conf"
+        print "#" $0
+        insec = 1
+        next
+      }
+      insec = 0
+    }
+    insec {
+      if ($0 ~ /^[[:space:]]*(#|$)/) print
+      else print "#" $0
+      next
+    }
+    /^[[:space:]]*VerbosePkgLists[[:space:]]*$/ {
+      print "# Moved to " dropind "/00-options.conf"
+      print "#" $0
+      next
+    }
+    { print }
+  ' "$PACMAN_CONF" > "$tmp"
+
+  if ! grep -qxF "$INCLUDE_LINE" "$tmp"; then
+    printf '\n%s\n' "$INCLUDE_LINE" >> "$tmp"
+  fi
+
+  if cmp -s "$PACMAN_CONF" "$tmp"; then
+    echo "Already applied: $PACMAN_CONF"
+    exit 0
+  fi
+
+  backup_file "$PACMAN_CONF"
+  install -Dm644 -- "$tmp" "$PACMAN_CONF"
+  echo "Applied: $PACMAN_CONF"
+
+  if command -v pacman-conf >/dev/null; then
+    local expected='core extra multilib archlinuxcn'
+    local actual
+    actual=$(pacman-conf --config "$PACMAN_CONF" --repo-list 2>/dev/null |
+      paste -sd' ' - || true)
+    if [[ "$actual" == "$expected" ]]; then
+      echo "Repositories: $actual"
+    else
+      echo "WARNING: repositories are '$actual', expected '$expected'" >&2
+    fi
+  fi
+
+  cat <<EOF
+NOTE: remove '$INCLUDE_LINE' from $PACMAN_CONF before uninstalling
+      seamao-sys-config.
+EOF
+}
+
+force=0
+name=
+
+for arg in "$@"; do
+  case "$arg" in
+    --list) list_templates; exit 0 ;;
+    --force) force=1 ;;
+    -h|--help) usage; exit 0 ;;
+    -*) echo "Unknown option: $arg" >&2; usage >&2; exit 1 ;;
+    *) name="$arg" ;;
+  esac
+done
+
+if [[ -z "$name" ]]; then
+  usage >&2
+  exit 1
+fi
+
+if [[ "$name" == pacman-conf ]]; then
+  apply_pacman_conf
+  echo "Run 'pacman -Sy' to refresh the sync databases."
+  exit 0
+fi
+
+if [[ ! -f "$TEMPLATES/$name" ]]; then
+  echo "Unknown template: $name" >&2
+  list_templates >&2
+  exit 1
+fi
+
+target=$(target_for "$name") || {
+  echo "No target mapped for: $name" >&2
+  exit 1
+}
+
+if [[ "$name" == fstab ]]; then
+  cat >&2 <<'EOF'
+WARNING: /etc/fstab contains machine-specific UUIDs and subvolume paths.
+Review the template before applying it to another system.
+EOF
+fi
+
+if [[ "$name" == loader.conf || "$name" == arch-zen.conf ]]; then
+  cat >&2 <<'EOF'
+WARNING: bootloader files are boot-critical. Review kernel/initrd paths,
+root UUID, and subvolume options before applying.
+EOF
+fi
+
+confirm "Overwrite $target with $TEMPLATES/$name?" || exit 0
+
+if [[ -e "$target" ]]; then
+  backup_file "$target"
+fi
+
+install -Dm644 -- "$TEMPLATES/$name" "$target"
+echo "Applied: $target"
+
+case "$name" in
+  mirrorlist)
+    echo "Run 'pacman -Sy' to refresh the sync databases."
+    ;;
+  locale.gen)
+    echo "Run 'locale-gen' to regenerate locales."
+    ;;
+  loader.conf|arch-zen.conf)
+    echo "Reboot to apply bootloader changes."
+    ;;
+esac

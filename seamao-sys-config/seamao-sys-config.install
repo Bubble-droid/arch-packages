@@ -1,0 +1,26 @@
+post_install() {
+  cat <<'EOF'
+==> seamao-sys-config installed.
+    Apply pending system changes manually:
+      seamao-sys-config-apply pacman-conf   # enable /etc/pacman.conf.d drop-ins
+      systemctl daemon-reload               # getty, coredump, zram-generator
+      systemctl restart systemd-modules-load # /etc/modules-load.d/10-network.conf
+      systemctl restart systemd-sysctl      # /etc/sysctl.d/99-*.conf
+      systemctl restart udisks2             # /etc/udisks2/mount_options.conf
+      sshd -t && systemctl reload sshd      # /etc/ssh/sshd_config.d
+      udevadm control --reload              # /etc/udev/rules.d/60-ioschedulers.rules
+      udevadm trigger --subsystem-match=block
+    Enable timers manually:
+      systemctl enable --now fstrim.timer
+      systemctl enable --now fwupd-refresh.timer
+      systemctl enable --now paccache.timer
+      systemctl enable --now pacman-filesdb-refresh.timer
+      systemctl enable --now pkgfile-update.timer
+    Optional templates (review before applying):
+      seamao-sys-config-apply --list
+EOF
+}
+
+post_upgrade() {
+  post_install
+}

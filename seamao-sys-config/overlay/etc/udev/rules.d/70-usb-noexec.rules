@@ -1,0 +1,2 @@
+# Disable execution from USB storage mounted by udisks2.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{UDISKS_MOUNT_OPTIONS_DEFAULTS}="noexec,noatime"
