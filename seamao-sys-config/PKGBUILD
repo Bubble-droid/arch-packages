@@ -1,6 +1,6 @@
 # Maintainer: Bubble-droid <169905840+Bubble-droid@users.noreply.github.com>
 pkgname=seamao-sys-config
-pkgver=0.1.1
+pkgver=0.1.2
 pkgrel=1
 pkgdesc="seamao's personal system configuration drop-ins"
 arch=('any')
@@ -38,14 +38,9 @@ backup=(
   'etc/profile.d/50-tty-timeout.sh'
   'etc/ssh/sshd_config.d/50-user-login.conf'
   'etc/sudoers.d/10-pwfeedback'
-  'etc/sysctl.d/99-dirty.conf'
-  'etc/sysctl.d/99-network-security.conf'
   'etc/sysctl.d/99-network.conf'
-  'etc/sysctl.d/99-page-cluster.conf'
-  'etc/sysctl.d/99-swappiness.conf'
-  'etc/sysctl.d/99-usermodehelper.conf'
-  'etc/sysctl.d/99-vfs-cache-pressure.conf'
-  'etc/sysctl.d/99-watermark.conf'
+  'etc/sysctl.d/99-security.conf'
+  'etc/sysctl.d/99-vm.conf'
   'etc/systemd/coredump.conf.d/50-disable-coredump.conf'
   'etc/systemd/resolved.conf.d/50-fallback_dns.conf'
   'etc/systemd/system/getty@.service.d/20-blankscreen.conf'
