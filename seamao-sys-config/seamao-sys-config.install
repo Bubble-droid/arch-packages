@@ -1,8 +1,43 @@
+_pacman_include_line='Include = /etc/pacman.conf.d/*.conf'
+_pacman_include_re='^[[:space:]]*Include[[:space:]]*=[[:space:]]*/etc/pacman\.conf\.d/\*\.conf([[:space:]]|$)'
+
+_ensure_pacman_include() {
+  _pacman_include_added=0
+  local conf=/etc/pacman.conf
+  [ -f "$conf" ] || return 0
+  grep -Eq "$_pacman_include_re" "$conf" && return 0
+  if ! ls /etc/pacman.conf.d/*.conf >/dev/null 2>&1; then
+    echo "WARNING: /etc/pacman.conf.d has no *.conf; not adding Include to $conf." >&2
+    return 0
+  fi
+  if [ -s "$conf" ] && [ -n "$(tail -c 1 -- "$conf")" ]; then
+    printf '\n' >> "$conf"
+  fi
+  printf '%s\n' "$_pacman_include_line" >> "$conf"
+  _pacman_include_added=1
+}
+
+_remove_pacman_include() {
+  local conf=/etc/pacman.conf
+  local tmp
+  [ -f "$conf" ] || return 0
+  grep -Eq "$_pacman_include_re" "$conf" || return 0
+  tmp=$(mktemp) || return 0
+  grep -vE "$_pacman_include_re" "$conf" > "$tmp" || true
+  cat -- "$tmp" > "$conf"
+  rm -f -- "$tmp"
+  echo "Removed '$_pacman_include_line' from $conf."
+}
+
 post_install() {
+  _ensure_pacman_include
+  if [ "$_pacman_include_added" -eq 1 ]; then
+    echo "Added '$_pacman_include_line' to /etc/pacman.conf."
+    echo "Run 'pacman -Sy' to refresh the sync databases."
+  fi
   cat <<'EOF'
 ==> seamao-sys-config installed.
     Apply pending system changes manually:
-      seamao-sys-config-apply pacman-conf   # enable /etc/pacman.conf.d drop-ins
       systemctl daemon-reload               # getty, coredump, zram-generator
       systemctl restart systemd-modules-load # /etc/modules-load.d/10-network.conf
       systemctl restart systemd-sysctl      # /etc/sysctl.d/99-*.conf
@@ -16,11 +51,20 @@ post_install() {
       systemctl enable --now paccache.timer
       systemctl enable --now pacman-filesdb-refresh.timer
       systemctl enable --now pkgfile-update.timer
-    Optional templates (review before applying):
-      seamao-sys-config-apply --list
+    For the archlinuxcn repository:
+      install archlinuxcn-keyring before using packages from it
+    Templates: /usr/share/seamao-sys-config/templates/
 EOF
 }
 
 post_upgrade() {
-  post_install
+  _ensure_pacman_include
+  if [ "$_pacman_include_added" -eq 1 ]; then
+    echo "Added '$_pacman_include_line' to /etc/pacman.conf."
+    echo "Run 'pacman -Sy' to refresh the sync databases."
+  fi
+}
+
+pre_remove() {
+  _remove_pacman_include
 }

@@ -1,6 +1,6 @@
 # Maintainer: Bubble-droid <169905840+Bubble-droid@users.noreply.github.com>
 pkgname=seamao-sys-config
-pkgver=0.1.3
+pkgver=0.1.4
 pkgrel=1
 pkgdesc="seamao's personal system configuration drop-ins"
 arch=('any')
@@ -14,11 +14,15 @@ depends=(
   'openssh'
   'pacman-contrib'
   'pkgfile'
+  'sudo'
   'terminus-font'
   'udisks2'
   'util-linux'
   'zram-generator'
   'zsh'
+)
+optdepends=(
+  'archlinuxcn-keyring: verify packages from the archlinuxcn repository' # archlinuxcn
 )
 provides=('archlinuxcn-mirrorlist')
 conflicts=('archlinuxcn-mirrorlist-git')
@@ -53,8 +57,6 @@ package() {
   install -d "$pkgdir"
   cp -a --no-preserve=ownership "$startdir/overlay/." "$pkgdir/"
 
-  install -Dm755 "$startdir/bin/seamao-sys-config-apply" \
-    "$pkgdir/usr/bin/seamao-sys-config-apply"
   install -d "$pkgdir/usr/share/seamao-sys-config/templates"
   cp -a --no-preserve=ownership "$startdir/templates/." \
     "$pkgdir/usr/share/seamao-sys-config/templates/"
