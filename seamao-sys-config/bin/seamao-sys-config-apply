@@ -65,12 +65,10 @@ apply_pacman_conf() {
     echo "Missing config: $PACMAN_CONF" >&2
     exit 1
   fi
-  local dropin
-  for dropin in 00-options.conf 10-multilib.conf 90-archlinuxcn.conf; do
-    if [[ ! -f "$PACMAN_CONF_D/$dropin" ]]; then
-      echo "WARNING: $PACMAN_CONF_D/$dropin is missing." >&2
-    fi
-  done
+  local dropin=99-local.conf
+  if [[ ! -f "$PACMAN_CONF_D/$dropin" ]]; then
+    echo "WARNING: $PACMAN_CONF_D/$dropin is missing." >&2
+  fi
 
   confirm "Update $PACMAN_CONF to include $PACMAN_CONF_D/*.conf?" || exit 0
 
@@ -82,13 +80,13 @@ apply_pacman_conf() {
   awk -v dropind="$PACMAN_CONF_D" '
     /^[[:space:]]*\[/ {
       if ($0 ~ /^\[multilib\][[:space:]]*$/) {
-        print "# Moved to " dropind "/10-multilib.conf"
+        print "# Moved to " dropind "/99-local.conf"
         print "#" $0
         insec = 1
         next
       }
       if ($0 ~ /^\[archlinuxcn\][[:space:]]*$/) {
-        print "# Moved to " dropind "/90-archlinuxcn.conf"
+        print "# Moved to " dropind "/99-local.conf"
         print "#" $0
         insec = 1
         next
@@ -101,7 +99,7 @@ apply_pacman_conf() {
       next
     }
     /^[[:space:]]*VerbosePkgLists[[:space:]]*$/ {
-      print "# Moved to " dropind "/00-options.conf"
+      print "# Moved to " dropind "/99-local.conf"
       print "#" $0
       next
     }

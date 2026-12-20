@@ -1,6 +1,6 @@
 # Maintainer: Bubble-droid <169905840+Bubble-droid@users.noreply.github.com>
 pkgname=seamao-sys-config
-pkgver=0.1.2
+pkgver=0.1.3
 pkgrel=1
 pkgdesc="seamao's personal system configuration drop-ins"
 arch=('any')
@@ -26,13 +26,9 @@ replaces=('archlinuxcn-mirrorlist-git')
 
 backup=(
   'etc/locale.conf'
-  'etc/makepkg.conf.d/10-nproc.conf'
-  'etc/makepkg.conf.d/20-smp.conf'
-  'etc/makepkg.conf.d/30-tmpfs.conf'
+  'etc/makepkg.conf.d/99-local.conf'
   'etc/modules-load.d/10-network.conf'
-  'etc/pacman.conf.d/00-options.conf'
-  'etc/pacman.conf.d/10-multilib.conf'
-  'etc/pacman.conf.d/90-archlinuxcn.conf'
+  'etc/pacman.conf.d/99-local.conf'
   'etc/pacman.d/archlinuxcn-mirrorlist'
   'etc/pacman.d/hooks/90-zsh-rehash.hook'
   'etc/profile.d/50-tty-timeout.sh'
